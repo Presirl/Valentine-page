@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: rgb(255,10,255);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 40px 0;
+  overflow-y: auto;
+}
+
+.card {
+  text-align: center;
+  max-width: 420px;
+}
+
+h1 {
+  text-shadow: 0 0 15px rgb(255,10,255);
+  font-size: 2.2em;
+  color: rgb(255,10,255);
+}
+
+p {
+  line-height: 1.5;
+  margin: 10px 0;
+  opacity: 0.95;
+  color: rgb(255,10,255);
+}
+
+img {
+  width: 60%;
+  max-width: 220px;
+  border-radius: 15px;
+  margin: 14px 0;
+  box-shadow: 0 0 18px rgb(255,10,255);
+}
+
+.buttons {
+  position: relative;
+  height: 80px;
+  margin-top: 12px;
+}
+
+button {
+  background: transparent;
+  border: 2px solid rgb(255,10,255);
+  color: rgb(255,10,255);
+  padding: 12px 25px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 16px;
+  position: absolute;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background: rgb(255,10,255);
+  color: black;
+}
+
+#yesBtn {
+  left: 40px;
+}
+
+#noBtn {
+  right: 40px;
+}
+
+/* SIGNATURE */
+.signature {
+  margin-top: 25px;
+  font-size: 1em;
+}
+
+.signature span {
+  font-family: 'Allura', cursive;
+  font-size: 30px;
+  margin-left: 6px;
+  text-shadow: 0 0 12px rgb(255,10,255);
+  color: rgb(255,10,255);
+}
+
+/* VIDEO */
+#videoOverlay {
+  position: fixed;
+  inset: 0;
+  background: black;
+  display: none;
+  z-index: 999;
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: 0 0 25px rgb(255,10,255,0.5);
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>Hey Tasha!! 💗</h1>
+
+  <p>
+   It’s wild that we just met, because I can’t stop thinking about you. From the moment you walked in, you stole the whole vibe, and honestly, I was hooked on the spot. You’re insanely pretty, like every little thing about you just catches my eye, and the way you move and laugh? Impossible not to notice. I keep catching myself smiling just thinking about you
+  </p>
+
+  <img src="herpic.jpg" alt="her">
+
+  <p>So yeah… will you be my Valentine?</p>
+
+  <div class="buttons">
+    <button id="yesBtn" onclick="yesClick()">Yes 💖</button>
+    <button id="noBtn">No 🙃</button>
+  </div>
+
+  <div class="signature">
+    From:<span>Preston</span>
+  </div>
+</div>
+
+<div id="videoOverlay">
+  <video id="vid" src="vidd.mp4"></video>
+</div>
+
+<script>
+const music = document.getElementById("music");
+const video = document.getElementById("vid");
+const overlay = document.getElementById("videoOverlay");
+const noBtn = document.getElementById("noBtn");
+
+// START MUSIC on first click anywhere
+document.body.addEventListener("click", () => {
+  if (music.paused) music.play();
+}, { once: true });
+
+// YES BUTTON
+function yesClick() {
+  music.pause();
+  overlay.style.display = "block";
+  video.play();
+}
+
+// SUPER DODGE NO BUTTON
+document.addEventListener("mousemove", e => {
+  const rect = noBtn.getBoundingClientRect();
+  const distanceX = e.clientX - (rect.left + rect.width/2);
+  const distanceY = e.clientY - (rect.top + rect.height/2);
+  const distance = Math.hypot(distanceX, distanceY);
+
+  const safeDistance = 120; // minimum cursor distance
+
+  if (distance < safeDistance) {
+    const moveX = (distanceX / distance) * safeDistance * -1.2;
+    const moveY = (distanceY / distance) * safeDistance * -1.2;
+    noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+  }
+});
+</script>
+
+</body>
+</html>
